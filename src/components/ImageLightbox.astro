@@ -1,0 +1,38 @@
+<dialog
+  id="img-lightbox"
+  class="m-auto max-h-[92vh] max-w-[94vw] rounded-xl border border-slate-700 bg-slate-950/95 p-3 text-slate-100 backdrop:bg-black/80"
+>
+  <div class="mb-2 flex items-center justify-between gap-4">
+    <p id="lightbox-caption" class="text-xs text-slate-300"></p>
+    <button
+      id="lightbox-close"
+      type="button"
+      class="rounded-md border border-slate-700 px-2.5 py-1 text-xs hover:bg-slate-800"
+    >
+      Close ✕
+    </button>
+  </div>
+  <img id="lightbox-img" src="" alt="" class="max-h-[82vh] w-auto rounded-lg object-contain" />
+</dialog>
+
+<script>
+  const dialog = document.getElementById('img-lightbox') as HTMLDialogElement | null;
+  const img = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const caption = document.getElementById('lightbox-caption');
+  const closeBtn = document.getElementById('lightbox-close');
+
+  document.querySelectorAll('[data-lightbox]').forEach((el) => {
+    el.addEventListener('click', () => {
+      if (!dialog || !img) return;
+      img.src = el.getAttribute('data-src') || '';
+      img.alt = el.getAttribute('data-caption') || '';
+      if (caption) caption.textContent = el.getAttribute('data-caption') || '';
+      dialog.showModal();
+    });
+  });
+
+  closeBtn?.addEventListener('click', () => dialog?.close());
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+</script>
