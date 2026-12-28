@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://YOUR-SUBDOMAIN.pages.dev', // Replace after first deploy
+  site: 'https://sanjana-portfolio.sanjanas94722.workers.dev', // Replace after first deploy
   vite: {
     plugins: [tailwindcss()],
   },
