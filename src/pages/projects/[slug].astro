@@ -1,4 +1,5 @@
 ---
+import Explorer from '../../components/Explorer.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ImageLightbox from '../../components/ImageLightbox.astro';
 import { projects } from '../../data/projects';
@@ -54,6 +55,8 @@ const { project } = Astro.props;
         </div>
       ))}
     </div>
+
+    <div class="mt-8 overflow-hidden rounded-xl"><Explorer slug={project.slug} /></div>
 
     <!-- Problem -->
     <section class="mt-12">

@@ -13,7 +13,7 @@ export const site = {
   stats: [
     { label: 'Regulated Finance Exp.', value: '2 yrs', note: 'Credit-card analytics & workflows' },
     { label: 'Certifications', value: 'PL-300 · AZ-900', note: '+ Python PCAP' },
-    { label: 'Postgraduate Degree', value: 'MSc Analytics', note: 'Queen Mary University of London' },
+    { label: 'Postgraduate Degree', value: 'MSc Data Analytics', note: 'Queen Mary University of London' },
     { label: 'Portfolio Platforms', value: '2 End-to-End', note: 'Azure · Databricks · SQL · BI' },
   ],
 
@@ -63,9 +63,9 @@ export const site = {
   ],
 
   certificates: [
-    { name: 'Microsoft Power BI Data Analyst Associate (PL-300)', year: 'YEAR' },
-    { name: 'Microsoft Azure Fundamentals (AZ-900)', year: 'YEAR' },
-    { name: 'Certified Associate Python Programmer (PCAP)', year: 'YEAR' },
+    { name: 'Microsoft Power BI Data Analyst Associate (PL-300)' },
+    { name: 'Microsoft Azure Fundamentals (AZ-900)' },
+    { name: 'Certified Associate Python Programmer (PCAP)' },
   ],
 
   education: [
@@ -73,15 +73,13 @@ export const site = {
       degree: 'MSc Data Analytics',
       school: 'Queen Mary University of London',
       location: 'London, UK',
-      dates: 'MM/YYYY – MM/YYYY',
-      note: 'GRADE / CLASSIFICATION (optional)',
+      dates: 'Sep 2024 – Dec 2025',
     },
     {
       degree: 'B.Tech in Computer Science',
       school: 'Kalinga Institute of Industrial Technology',
       location: 'Bhubaneswar, India',
-      dates: 'YYYY – YYYY',
-      note: 'CGPA (optional)',
+      dates: 'Jul 2018 – Jun 2022',
     },
   ],
 };

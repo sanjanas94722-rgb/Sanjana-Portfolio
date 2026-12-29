@@ -1,4 +1,5 @@
 ---
+import Explorer from './Explorer.astro';
 import type { Project } from '../data/projects';
 
 interface Props {
@@ -13,15 +14,7 @@ const { project } = Astro.props;
   data-categories={project.categories.join(',')}
   class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-sky-400/70 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-sky-500/60"
 >
-  <a href={`/projects/${project.slug}`} class="block aspect-[16/9] overflow-hidden bg-slate-900">
-    <img
-      src={project.thumbnail}
-      alt={project.thumbnailAlt}
-      loading="lazy"
-      class="h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.02]"
-      onerror="this.style.display='none'"
-    />
-  </a>
+  <Explorer slug={project.slug} />
 
   <div class="flex flex-1 flex-col p-6">
     <div class="mb-3 flex flex-wrap items-center gap-2">

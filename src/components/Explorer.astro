@@ -1,0 +1,76 @@
+---
+const clinical = Astro.props.slug === 'caresync';
+const labels = clinical
+  ? ['Metabolic', 'Blood count', 'HbA1c', 'Lipid', 'Thyroid']
+  : ['Score 1', 'Score 2', 'Score 3', 'Score 4', 'Score 5'];
+---
+<dashboard-explorer data-clinical={clinical ? 'yes' : 'no'} class="block bg-[#11181e] p-5 text-sm text-white">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <strong>{clinical ? 'Lab results · 2025' : 'Purchase frequency'}</strong>
+    <select class="rounded-lg border border-slate-600 bg-slate-800 p-1 text-xs" aria-label={clinical ? 'Lab metric' : 'Customer metric'}>
+      {(clinical ? ['Abnormal rate','Test count'] : ['Customers','Cohort share']).map(name => <option>{name}</option>)}
+    </select>
+  </div>
+  <div class="my-3 flex items-center gap-1" role="group" aria-label={clinical ? 'Quarter' : 'Recency score'}>
+    <span class="mr-1 text-xs text-slate-300">{clinical ? 'Quarter' : 'Recency'}</span>
+    {labels.slice(0,clinical ? 4 : 5).map((_,i) => <button type="button" class="flex-1 rounded-md bg-slate-800 py-1.5 hover:bg-slate-700 aria-pressed:bg-sky-700">{clinical ? 'Q' : ''}{i+1}</button>)}
+  </div>
+  {labels.map(label => (
+    <button type="button" data-bar class="flex w-full items-center gap-2 rounded py-1.5 text-xs hover:bg-white/10">
+      <span class="w-18 text-left">{label}</span>
+      <span class="flex-1 rounded bg-white/5"><span class="block h-3 rounded bg-sky-400 transition-[width] duration-300 aria-selected:bg-amber-400 motion-reduce:transition-none"></span></span>
+      <b class="w-12 text-right tabular-nums"></b>
+    </button>
+  ))}
+  <p aria-live="polite" class="mt-3 border-t border-slate-700 pt-3 text-xs text-slate-200"></p>
+</dashboard-explorer>
+<script>
+  // CareSync p.3, full quarters only. Columns follow the displayed panel order.
+  const tests = [[377,384,368,411,410],[367,396,353,364,358],[403,398,381,355,349],[378,386,379,377,351]];
+  const rates = [[23.3,21.4,21.5,23.1,23.7],[21.5,21.2,21.5,17.3,19.3],[20.1,19.8,19.7,23.7,22.6],[23.3,23.1,25.3,22,29.1]];
+  // FinGuard p.7, recency rows by frequency column. Excludes unscored customers.
+  const customers = [[77,71,61,27,17],[47,55,55,46,49],[53,52,38,51,58],[42,39,51,58,62],[34,35,47,70,66]];
+
+  class DashboardExplorer extends HTMLElement {
+    connectedCallback() {
+      const clinical = this.dataset.clinical === 'yes';
+      const filters = this.querySelectorAll('button:not([data-bar])');
+      const bars = this.querySelectorAll('button[data-bar]');
+      const metric = this.querySelector('select')!;
+      let group = clinical ? 3 : 4;
+      let selected = clinical ? 4 : 3;
+
+      const update = () => {
+        const counts = clinical ? tests[group] : customers[group];
+        const total = counts.reduce((sum,value) => sum + value, 0);
+        const percentages = clinical ? rates[group] : counts.map(value => value * 100 / total);
+        const percent = metric.selectedIndex === (clinical ? 0 : 1);
+        const scale = percent ? 35 : clinical ? 450 : 80;
+        filters.forEach((button,i) => button.setAttribute('aria-pressed', String(i === group)));
+        bars.forEach((button,i) => {
+          const value = percent ? percentages[i] : counts[i];
+          const fill = button.querySelector<HTMLElement>('span span')!;
+          fill.style.width = value * 100 / scale + '%';
+          fill.setAttribute('aria-selected', String(i === selected));
+          button.setAttribute('aria-pressed', String(i === selected));
+          button.querySelector('b')!.textContent = percent ? value.toFixed(1) + '%' : String(value);
+        });
+        const name = bars[selected].querySelector('span')!.textContent;
+        this.querySelector('p')!.textContent = clinical
+          ? 'Q' + (group+1) + ' · ' + name + ' · ' + counts[selected] + ' tests · ' + percentages[selected].toFixed(1) + '% abnormal'
+          : 'Frequency ' + (selected+1) + ' · ' + counts[selected] + ' of ' + total + ' customers with recency ' + (group+1);
+      };
+      filters.forEach((button,i) => button.addEventListener('click', () => {
+        group = i;
+        update();
+      }));
+      bars.forEach((button,i) => button.addEventListener('click', () => {
+        selected = i;
+        update();
+      }));
+      metric.onchange = update;
+      update();
+    }
+  }
+  customElements.define('dashboard-explorer', DashboardExplorer);
+</script>
